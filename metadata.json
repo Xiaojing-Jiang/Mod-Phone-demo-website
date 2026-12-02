@@ -1,0 +1,6 @@
+{
+  "name": "MOD-PHONE 1 — Modular Phone Storefront",
+  "description": "Interactive product showcase and configurator demo for MOD-PHONE 1, the 90% customizable modular smartphone.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
