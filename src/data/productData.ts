@@ -50,10 +50,10 @@ export interface TimelineMilestone {
 }
 
 export const PRODUCT_IMAGES = {
-  darkEcosystem: '/assets/aistudio/Gemini_Generated_Image_s0ynbjs0ynbjs0yn_5087edc7.jpg',
-  coreUnit: '/assets/aistudio/____________bda8b3dc.png',
-  whiteFlatlay: '/assets/aistudio/Firefly_b326a1fd.png',
-  studioKit: '/assets/aistudio/Gemini_Generated_Image_h6rh7sh6rh7sh6rh_5b52cd91.jpg',
+  darkEcosystem: './assets/aistudio/Gemini_Generated_Image_s0ynbjs0ynbjs0yn_5087edc7.jpg',
+  coreUnit: './assets/aistudio/____________bda8b3dc.png',
+  whiteFlatlay: './assets/aistudio/Firefly_b326a1fd.png',
+  studioKit: './assets/aistudio/Gemini_Generated_Image_h6rh7sh6rh7sh6rh_5b52cd91.jpg',
 } as const;
 
 export const FINISH_OPTIONS: FinishSwatch[] = [
