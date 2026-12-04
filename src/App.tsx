@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { CartDrawer } from './components/CartDrawer';
 import { EditionsSection } from './components/EditionsSection';
@@ -24,10 +24,46 @@ import {
   removeCartItem,
   updateCartQuantity,
 } from './utils/pricing';
+import {
+  applyThemeToDocument,
+  getStoredTheme,
+  getSystemPrefersDark,
+  resolveInitialTheme,
+  saveThemePreference,
+  ThemeMode,
+  toggleThemeMode,
+} from './utils/theme';
 
 export default function App() {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [theme, setTheme] = useState<ThemeMode>(() =>
+    resolveInitialTheme(getStoredTheme(), getSystemPrefersDark())
+  );
+
+  useEffect(() => {
+    applyThemeToDocument(theme);
+  }, [theme]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const handleSystemChange = (event: MediaQueryListEvent) => {
+      if (getStoredTheme() === null) {
+        setTheme(event.matches ? 'dark' : 'light');
+      }
+    };
+    media.addEventListener('change', handleSystemChange);
+    return () => media.removeEventListener('change', handleSystemChange);
+  }, []);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => {
+      const next = toggleThemeMode(prev);
+      saveThemePreference(next);
+      return next;
+    });
+  };
 
   const handleAddEdition = (
     edition: EditionPackage,
@@ -89,8 +125,16 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div id="top" className="min-h-screen bg-[#FAFAFA] text-[#111113]">
-        <Header cartCount={cartCount} onOpenCart={() => setIsCartOpen(true)} />
+      <div
+        id="top"
+        className="min-h-screen bg-[#FAFAFA] text-[#111113] transition-colors duration-200 dark:bg-[#0B0B0D] dark:text-zinc-100"
+      >
+        <Header
+          cartCount={cartCount}
+          onOpenCart={() => setIsCartOpen(true)}
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+        />
 
         <main>
           <HeroSection />

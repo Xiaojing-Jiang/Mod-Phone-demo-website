@@ -50,7 +50,10 @@ export function EditionsSection({ onAddEdition }: EditionsSectionProps) {
   };
 
   return (
-    <section id="editions" className="scroll-mt-16 border-b border-zinc-200 bg-white py-16 lg:py-20">
+    <section
+      id="editions"
+      className="scroll-mt-16 border-b border-zinc-200 bg-white py-16 transition-colors duration-200 lg:py-20 dark:border-zinc-800 dark:bg-[#101013]"
+    >
       <div className="mx-auto max-w-6xl px-6">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -60,18 +63,18 @@ export function EditionsSection({ onAddEdition }: EditionsSectionProps) {
           className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between"
         >
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#9A5012]">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#9A5012] dark:text-[#E39A48]">
               01. Curated Editions
             </p>
-            <h2 className="mt-2 font-display text-4xl font-bold uppercase tracking-tight text-[#111113] sm:text-5xl">
+            <h2 className="mt-2 font-display text-4xl font-bold uppercase tracking-tight text-[#111113] sm:text-5xl dark:text-white">
               Pricing &amp; Packages
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-zinc-600">
+          <p className="max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
             Every package starts with 512 GB base storage and scales up to 5 TB, or jump to the{' '}
             <a
               href="#configurator"
-              className="font-semibold text-[#111113] underline underline-offset-4 hover:text-[#9A5012]"
+              className="font-semibold text-[#111113] underline underline-offset-4 hover:text-[#9A5012] dark:text-white dark:hover:text-[#E39A48]"
             >
               Elite Edition Customizer
             </a>{' '}
@@ -100,14 +103,14 @@ export function EditionsSection({ onAddEdition }: EditionsSectionProps) {
                   delay: idx * 0.08,
                   ease: APPLE_EASE,
                 }}
-                className={`group flex flex-col overflow-hidden rounded-xl border bg-[#FAFAFA] transition-shadow duration-200 hover:shadow-md ${
+                className={`group flex flex-col overflow-hidden rounded-xl border bg-[#FAFAFA] transition-all duration-200 hover:shadow-md dark:bg-[#16161B] ${
                   edition.recommended
-                    ? 'border-[#111113] shadow-sm'
-                    : 'border-zinc-200'
+                    ? 'border-[#111113] shadow-sm dark:border-zinc-200'
+                    : 'border-zinc-200 dark:border-zinc-800'
                 }`}
               >
                 {/* Studio Product Image with smooth hover zoom */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-zinc-200 bg-white">
+                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-100">
                   <img
                     src={edition.image}
                     alt={edition.imageAlt}
@@ -119,62 +122,69 @@ export function EditionsSection({ onAddEdition }: EditionsSectionProps) {
                 {/* Card Content */}
                 <div className="flex flex-1 flex-col p-6">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+                    <span className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
                       {edition.recommended ? 'Most Popular · Modular Kit' : 'Modular Kit'}
                     </span>
-                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                    <span className="font-mono text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
                       {edition.ram} · {activeStorage.label}
                     </span>
                   </div>
 
                   <div className="mt-2 flex items-baseline justify-between gap-3">
-                    <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-[#111113] whitespace-nowrap">
+                    <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-[#111113] whitespace-nowrap dark:text-white">
                       {edition.name}
                     </h3>
                     <p
                       data-testid={`edition-price-${edition.id}`}
-                      className="font-mono text-xl font-semibold text-[#111113] tabular-nums shrink-0"
+                      className="font-mono text-xl font-semibold text-[#111113] tabular-nums shrink-0 dark:text-white"
                     >
                       {formatUSD(unitPrice)}
-                      <span className="text-xs font-normal text-zinc-500"> / unit</span>
+                      <span className="text-xs font-normal text-zinc-500 dark:text-zinc-400">
+                        {' '}
+                        / unit
+                      </span>
                     </p>
                   </div>
 
-                  <p className="mt-2 text-sm text-zinc-600">{edition.tagline}</p>
+                  <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                    {edition.tagline}
+                  </p>
 
                   {/* Spec List */}
-                  <dl className="mt-5 flex-1 space-y-2 border-t border-zinc-200 pt-4 text-sm">
+                  <dl className="mt-5 flex-1 space-y-2 border-t border-zinc-200 pt-4 text-sm dark:border-zinc-800">
                     <div className="flex justify-between gap-3">
-                      <dt className="text-zinc-500">Processor</dt>
-                      <dd className="text-right font-medium text-[#111113]">{edition.cpu}</dd>
+                      <dt className="text-zinc-500 dark:text-zinc-400">Processor</dt>
+                      <dd className="text-right font-medium text-[#111113] dark:text-zinc-100">
+                        {edition.cpu}
+                      </dd>
                     </div>
                     <div className="flex justify-between gap-3">
-                      <dt className="text-zinc-500">Memory</dt>
-                      <dd className="text-right font-medium text-[#111113] tabular-nums">
+                      <dt className="text-zinc-500 dark:text-zinc-400">Memory</dt>
+                      <dd className="text-right font-medium text-[#111113] tabular-nums dark:text-zinc-100">
                         {edition.ram}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-3">
-                      <dt className="text-zinc-500">Storage</dt>
-                      <dd className="text-right font-medium text-[#111113] tabular-nums">
+                      <dt className="text-zinc-500 dark:text-zinc-400">Storage</dt>
+                      <dd className="text-right font-medium text-[#111113] tabular-nums dark:text-zinc-100">
                         {activeStorage.label} NVMe
                       </dd>
                     </div>
                     <div className="flex justify-between gap-3">
-                      <dt className="text-zinc-500">Battery</dt>
-                      <dd className="text-right font-medium text-[#111113] tabular-nums">
+                      <dt className="text-zinc-500 dark:text-zinc-400">Battery</dt>
+                      <dd className="text-right font-medium text-[#111113] tabular-nums dark:text-zinc-100">
                         {edition.battery}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-3">
-                      <dt className="text-zinc-500">Optics</dt>
-                      <dd className="text-right font-medium text-[#111113]">
+                      <dt className="text-zinc-500 dark:text-zinc-400">Optics</dt>
+                      <dd className="text-right font-medium text-[#111113] dark:text-zinc-100">
                         {edition.camera} · {edition.opticalZoom}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-3">
-                      <dt className="text-zinc-500">Included</dt>
-                      <dd className="text-right font-medium text-[#111113]">
+                      <dt className="text-zinc-500 dark:text-zinc-400">Included</dt>
+                      <dd className="text-right font-medium text-[#111113] dark:text-zinc-100">
                         {edition.includedPacks.join(', ')}
                       </dd>
                     </div>
@@ -182,10 +192,12 @@ export function EditionsSection({ onAddEdition }: EditionsSectionProps) {
 
                   {/* Storage Selector, Finish Selector & Action pinned to card bottom */}
                   <div className="mt-auto pt-5">
-                    <div className="border-t border-zinc-200 pt-4">
+                    <div className="border-t border-zinc-200 pt-4 dark:border-zinc-800">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-medium text-zinc-500">Modular Storage</span>
-                        <span className="font-mono font-medium text-[#111113] tabular-nums">
+                        <span className="font-medium text-zinc-500 dark:text-zinc-400">
+                          Modular Storage
+                        </span>
+                        <span className="font-mono font-medium text-[#111113] tabular-nums dark:text-zinc-100">
                           {activeStorage.label}
                           {activeStorage.priceDelta === 0
                             ? ' (Base)'
@@ -210,14 +222,14 @@ export function EditionsSection({ onAddEdition }: EditionsSectionProps) {
                               aria-pressed={selected}
                               className={`flex flex-col items-center justify-center rounded-lg border px-2 py-2 text-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B45309] ${
                                 selected
-                                  ? 'border-[#111113] bg-white font-semibold text-[#111113] ring-1 ring-[#111113]'
-                                  : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300'
+                                  ? 'border-[#111113] bg-white font-semibold text-[#111113] ring-1 ring-[#111113] dark:border-white dark:bg-[#23232B] dark:text-white dark:ring-white'
+                                  : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 dark:border-zinc-800 dark:bg-[#111115] dark:text-zinc-300 dark:hover:border-zinc-600'
                               }`}
                             >
                               <span className="font-mono text-xs font-semibold tabular-nums">
                                 {opt.label}
                               </span>
-                              <span className="font-mono text-[10px] text-[#9A5012] tabular-nums">
+                              <span className="font-mono text-[10px] text-[#9A5012] tabular-nums dark:text-[#E39A48]">
                                 {opt.priceDelta === 0 ? 'Base' : `+${formatUSD(opt.priceDelta)}`}
                               </span>
                             </motion.button>
@@ -226,10 +238,14 @@ export function EditionsSection({ onAddEdition }: EditionsSectionProps) {
                       </div>
                     </div>
 
-                    <div className="mt-4 border-t border-zinc-200 pt-4">
+                    <div className="mt-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-medium text-zinc-500">Chassis Finish</span>
-                        <span className="font-medium text-[#111113]">{activeFinish}</span>
+                        <span className="font-medium text-zinc-500 dark:text-zinc-400">
+                          Chassis Finish
+                        </span>
+                        <span className="font-medium text-[#111113] dark:text-zinc-100">
+                          {activeFinish}
+                        </span>
                       </div>
                       <div className="mt-2.5 flex items-center gap-2.5">
                         {FINISH_OPTIONS.map((swatch) => {
@@ -246,8 +262,8 @@ export function EditionsSection({ onAddEdition }: EditionsSectionProps) {
                               aria-pressed={selected}
                               className={`h-8 w-8 rounded-full border-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B45309] ${
                                 selected
-                                  ? 'scale-110 border-[#111113] ring-2 ring-[#C87A28]/50'
-                                  : 'border-zinc-300'
+                                  ? 'scale-110 border-[#111113] ring-2 ring-[#C87A28]/50 dark:border-white dark:ring-[#E39A48]/60'
+                                  : 'border-zinc-300 dark:border-zinc-600'
                               }`}
                               style={{ backgroundColor: swatch.hex }}
                             />
@@ -266,8 +282,8 @@ export function EditionsSection({ onAddEdition }: EditionsSectionProps) {
                           isAdded
                             ? 'bg-emerald-700 text-white'
                             : edition.recommended
-                              ? 'bg-[#111113] text-white hover:bg-zinc-800'
-                              : 'border border-zinc-300 bg-white text-[#111113] hover:border-[#111113] hover:bg-zinc-100'
+                              ? 'bg-[#111113] text-white hover:bg-zinc-800 dark:bg-white dark:text-[#111113] dark:hover:bg-zinc-200'
+                              : 'border border-zinc-300 bg-white text-[#111113] hover:border-[#111113] hover:bg-zinc-100 dark:border-zinc-700 dark:bg-[#1E1E25] dark:text-white dark:hover:border-white dark:hover:bg-[#272730]'
                         }`}
                       >
                         {isAdded ? (

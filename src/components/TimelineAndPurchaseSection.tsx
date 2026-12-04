@@ -9,7 +9,7 @@ export function TimelineAndPurchaseSection() {
       {/* How to Purchase */}
       <section
         id="purchase"
-        className="scroll-mt-16 border-b border-zinc-200 bg-[#FAFAFA] py-16 lg:py-20"
+        className="scroll-mt-16 border-b border-zinc-200 bg-[#FAFAFA] py-16 transition-colors duration-200 lg:py-20 dark:border-zinc-800 dark:bg-[#0B0B0D]"
       >
         <div className="mx-auto max-w-6xl px-6">
           <motion.div
@@ -19,10 +19,10 @@ export function TimelineAndPurchaseSection() {
             transition={{ duration: 0.6, ease: APPLE_EASE }}
             className="max-w-xl"
           >
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#9A5012]">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#9A5012] dark:text-[#E39A48]">
               04. How To Purchase
             </p>
-            <h2 className="mt-2 font-display text-4xl font-bold uppercase tracking-tight text-[#111113] sm:text-5xl">
+            <h2 className="mt-2 font-display text-4xl font-bold uppercase tracking-tight text-[#111113] sm:text-5xl dark:text-white">
               Six Steps From Spec To Doorstep
             </h2>
           </motion.div>
@@ -35,13 +35,17 @@ export function TimelineAndPurchaseSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: idx * 0.06, ease: APPLE_EASE }}
-                className="rounded-xl border border-zinc-200 bg-white p-6"
+                className="rounded-xl border border-zinc-200 bg-white p-6 transition-colors duration-200 dark:border-zinc-800 dark:bg-[#15151A]"
               >
-                <span className="font-mono text-xs font-semibold text-[#9A5012] tabular-nums">
+                <span className="font-mono text-xs font-semibold text-[#9A5012] tabular-nums dark:text-[#E39A48]">
                   STEP {item.step}
                 </span>
-                <h3 className="mt-2 text-base font-semibold text-[#111113]">{item.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">{item.detail}</p>
+                <h3 className="mt-2 text-base font-semibold text-[#111113] dark:text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  {item.detail}
+                </p>
               </motion.li>
             ))}
           </ol>
@@ -49,7 +53,7 @@ export function TimelineAndPurchaseSection() {
       </section>
 
       {/* Clean Footer */}
-      <footer className="bg-[#111113] py-12 text-zinc-300">
+      <footer className="bg-[#111113] py-12 text-zinc-300 dark:border-t dark:border-zinc-800 dark:bg-[#08080A]">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="font-display text-2xl font-bold tracking-tight text-white">
